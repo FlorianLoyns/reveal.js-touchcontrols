@@ -1,6 +1,6 @@
 {
   "name": "reveal.js-touchcontrols",
-  "version": "1.7.9",
+  "version": "1.8.0",
   "description": "Touch controls for reveal.js: pen, eraser, undo/redo, whiteboard, PNG export, magnifier with annotations, timer and more.",
   "keywords": [
     "reveal",

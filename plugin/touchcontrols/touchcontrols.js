@@ -1,5 +1,5 @@
 /*!
- * reveal.js-touchcontrols 1.7.9
+ * reveal.js-touchcontrols 1.8.0
  * Touch display / smartboard plugin for reveal.js.
  * Copyright Florian Loyns · MIT License
  */
@@ -40,7 +40,8 @@
     board: svg('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 10.5c1.7-2 3.3-2 5 0s3.3 2 5 0"/><path d="M8 21l2-4"/><path d="M16 21l-2-4"/>'),
     zoom: svg('<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4-4"/><circle cx="11" cy="11" r="2.3" fill="currentColor" stroke="none"/>'),
     timer: svg('<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5v3.5l2.6 1.6"/><path d="M9.5 2.5h5"/><path d="M12 2.5v3"/>'),
-    pause: svg('<path d="M9 5v14"/><path d="M15 5v14"/>'),
+    /* Bildschirm schwarz: eigener Bildschirm-aus-Knopf, damit er nicht wie „Timer anhalten“ aussieht */
+    pause: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M4 3l16 16"/>'),
     grid: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
     full: svg('<path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>'),
     print: svg('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/><path d="M17.5 12h.01"/>'),
@@ -79,7 +80,7 @@
     + ".reveal.has-dark-background .touchcontrols .tc-group::before{display:none}"
     + ".reveal.has-dark-background .touchcontrols.wb-on .tc-group{background:transparent;box-shadow:none}"
     + ".reveal .touchcontrols.idle{opacity:0;pointer-events:none}"
-    + ".reveal .touchcontrols button{width:44px;height:44px;flex:0 0 44px;padding:0;cursor:pointer;border-radius:9px;background:transparent;border:1px solid " + o.accent + ";border-color:color-mix(in srgb," + o.accent + " 35%,transparent);color:" + o.accent + ";display:flex;align-items:center;justify-content:center;transition:.14s}"
+    + ".reveal .touchcontrols button{width:44px;height:44px;flex:0 0 44px;padding:0;cursor:pointer;border-radius:9px;background:transparent;border:1px solid " + o.accent + ";border-color:color-mix(in srgb," + o.accent + " 35%,transparent);color:" + o.accent + ";display:flex;align-items:center;justify-content:center;transition:.15s ease}"
     + ".reveal .touchcontrols button[hidden]{display:none!important}"
     + ".reveal .touchcontrols button:hover{background:" + o.hover + "}"
     + ".reveal .touchcontrols button:active{transform:translateY(1px)}"
@@ -126,6 +127,15 @@
     + ".reveal .touchcontrols-timer.done{background:#D14A4A;animation:tc-pulse 1s ease-in-out infinite}"
     + "@keyframes tc-pulse{0%,100%{opacity:1}50%{opacity:.35}}"
     + "@media(max-width:600px){.reveal .touchcontrols{gap:4px;max-width:calc(100vw - 24px)}.reveal .touchcontrols .tc-group{gap:4px;padding:4px}.reveal .touchcontrols button{width:42px;height:42px;flex-basis:42px}.reveal .touchcontrols:not(.tc-flat) .tc-main > [data-tc-control=print]{margin-inline-start:8px}.reveal .touchcontrols-timer{bottom:" + (o.bottom + 70) + "px}}"
+    /* ---------- Gestaltung 11/2026: ruhige Leiste im Stil der Navigationspfeile ---------- */
+    + ".reveal:not(.has-dark-background) .touchcontrols .tc-group{background:#fff !important;box-shadow:none !important;border:1px solid rgba(44,74,110,.14) !important}"
+    + ".reveal .touchcontrols .tc-group{gap:2px !important;padding:3px !important}"
+    + ".reveal .touchcontrols button{border-color:transparent !important;background:transparent !important}"
+    + ".reveal:not(.has-dark-background) .touchcontrols button:hover{background:rgba(44,74,110,.08) !important}"
+    + ".reveal.has-dark-background .touchcontrols button:hover{background:rgba(255,255,255,.12) !important}"
+    /* aktives Werkzeug: Ring und zarte Fläche in der aktuellen Stiftfarbe */
+    + ".reveal .touchcontrols button.active{border:2px solid currentColor !important;background:color-mix(in srgb,currentColor 12%,transparent) !important}"
+    + ".reveal .touchcontrols .tc-main > [data-tc-control=zoom],.reveal .touchcontrols .tc-main > [data-tc-control=more]{margin-inline-start:8px}"
     + ".reveal .controls{z-index:50}"
     + printCSS(".reveal .touchcontrols,.reveal .touchcontrols-annot,.reveal .touchcontrols-fade,.reveal .touchcontrols-board,.reveal .touchcontrols-timer,.reveal .touchcontrols-spot,.reveal .touchcontrols-magnifier{display:none !important}");
     var s = document.createElement('style');
@@ -245,7 +255,7 @@
         side: c.side === 'right' ? 'right' : 'left',
         /* Flick the toolbar sideways, or use More, to move it to the other corner. */
         switchSide: (c.switchSide != null) ? c.switchSide : true,
-        bottom: (c.bottom != null) ? c.bottom : 32,
+        bottom: (c.bottom != null) ? c.bottom : 24,   // 11/2026: auf Höhe der Navigationspfeile
         accent: c.accent || '#2C4A6E',
         hover: c.hover || 'rgba(44,74,110,.10)',
         inks: (c.inks && c.inks.length) ? c.inks : ['#D14A4A', '#2B6CB0'],

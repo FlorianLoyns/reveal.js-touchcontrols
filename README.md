@@ -126,6 +126,8 @@ By default the main toolbar contains Pen, Whiteboard, Focus, Timer, Blank screen
 
 ## Changelog
 
+**1.8.0** — Calmer toolbar in the style of reveal.js' navigation arrows: white group background without shadow, borderless buttons with a soft hover, the active tool marked by a ring in the current pen colour, a little more space before the magnifier and More, and the toolbar now sits at the height of the arrows (bottom 24 px). New icon for the black-screen button, so it no longer looks like pausing the timer.
+
 **1.7.9** — Fixed original-size text or graphics bleeding through the magnifier when slide backgrounds are transparent. Removed the additional keyboard-focus ring from toolbar icons while keeping keyboard activation. Refined the toolbar look: a new eraser icon, even 1 px light button outlines, and a solid outline for the active tool (dotted only for fading ink). Ink colors given as `rgb()`/`rgba()`/`hsl()`/`hsla()` are now kept when printing with annotations and after reloading. Holding the pen clears the current slide again (undoable), as in 1.6; the Pen settings menu was removed. New: flick the toolbar sideways (or use ⇄ in More) to move it to the other corner; on the right it is mirrored, avoids reveal.js' arrows and remembers the side (`switchSide`).
 
 **1.7.8** — Kept the circular magnifier on-screen at slide edges without losing the selected zoom point. Refined its subtle border for light and dark slides. The mirror now reacts to fragment events, DOM edits, CSS transitions/animations and live canvas updates.
